@@ -14,7 +14,7 @@ out.mkdir(exist_ok=True)
 by_dept.to_csv(out / "department_attrition.csv", index=False)
 (out / "summary.json").write_text(json.dumps({
     "headcount": headcount, "missing_cells": issues,
-    "overall_attrition_rate_pct": round(attrition, 2)
-}, indent=2))
+    "overall_attrition_rate_pct": None if pd.isna(attrition) else round(attrition, 2)
+}, indent=2, allow_nan=False))
 print(f"Headcount: {headcount}; attrition: {attrition:.2f}%")
 print(by_dept.to_string(index=False))
