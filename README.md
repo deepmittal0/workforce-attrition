@@ -1,14 +1,32 @@
 # Workforce Attrition & Headcount Analytics
 
-![How does attrition vary by team? Divide departures by cohort size to compare department-level departure rates. department: Support   ·   departure pct: 16.7](assets/project-illustration.jpg)
+![Project illustration](assets/project-illustration.jpg)
 
-Portfolio project using synthetic employee data. It profiles headcount, data quality, and attrition by department.
+A Python portfolio project for exploring workforce headcount, data quality and attrition using synthetic employee records.
 
-## Run
+## Problem
+Raw employee extracts can hide differences in departure rates across departments. Compare departures relative to cohort size rather than using departure counts alone.
+
+## Solution
+
+```mermaid
+flowchart LR
+ A[Synthetic employee data] --> B[Data profiling]
+ B --> C[Department aggregation]
+ C --> D[Attrition summary]
+ C --> E[Department CSV]
+```
+
+## Quick start
 ```bash
 python -m pip install -r requirements.txt
 python src/analyze.py
 ```
-Outputs: `reports/summary.json` and `reports/department_attrition.csv`.
 
-All records are synthetic; figures are illustrative, not claims about a real employer.
+## Outputs
+
+- `reports/summary.json`: workforce summary.
+- `reports/department_attrition.csv`: department-level attrition analysis.
+
+## Design and limitations
+Department comparisons should account for cohort size. Attrition is descriptive, not causal; the analysis is not intended for individual employee decisions. All records are synthetic. Tenure-band analysis and additional automated tests are future enhancements.
